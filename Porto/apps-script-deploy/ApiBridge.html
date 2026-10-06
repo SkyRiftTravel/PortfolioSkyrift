@@ -1,0 +1,40 @@
+(() => {
+  const apiMethods = {
+    '/api/roulette/status': { method: 'getRouletteStatus', hasPayload: false },
+    '/api/roulette/participate': { method: 'participateInRoulette', hasPayload: true },
+    '/api/contact': { method: 'sendContactRequest', hasPayload: true }
+  };
+
+  window.fetch = (input, options = {}) => {
+    const url = typeof input === 'string' ? input : input.url;
+    const route = apiMethods[url];
+    if (!route) {
+      return Promise.reject(new Error('Cette ressource n’est pas disponible dans le site hébergé.'));
+    }
+
+    let payload;
+    if (route.hasPayload) {
+      try {
+        payload = JSON.parse(options.body || '{}');
+      } catch (_error) {
+        return Promise.reject(new Error('Le contenu envoyé au service est invalide.'));
+      }
+    }
+
+    return new Promise((resolve, reject) => {
+      const runner = google.script.run
+        .withSuccessHandler((result) => resolve({
+          ok: result.status >= 200 && Math.floor(result.status / 100) === 2,
+          status: result.status,
+          json: () => Promise.resolve(result.body)
+        }))
+        .withFailureHandler((error) => reject(new Error(error.message || 'Le service est temporairement indisponible.')));
+
+      if (route.hasPayload) {
+        runner[route.method](payload);
+      } else {
+        runner[route.method]();
+      }
+    });
+  };
+})();

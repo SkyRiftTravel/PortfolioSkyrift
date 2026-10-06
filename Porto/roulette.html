@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Participez gratuitement à la Roulette Guest de SkyRift Travel : chaque personne gagne un avantage sur une séance photo."
+    />
+    <meta name="theme-color" content="#f5f2e8" />
+    <title>Roulette Guest | SkyRift Travel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="roulette.css" />
+  </head>
+  <body class="roulette-page">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./" aria-label="SkyRift Travel accueil">
+          <span class="brand-mark">SkyRift</span>
+          <span class="brand-sub">Travel</span>
+        </a>
+
+        <div class="campaign-ticker" aria-label="Fin des participations à la Roulette Guest">
+          <span class="campaign-ticker__label">Fin des participations</span>
+          <span class="campaign-clock" data-countdown>
+            <span><b data-time="days">--</b><i>j</i></span>
+            <span><b data-time="hours">--</b><i>h</i></span>
+            <span><b data-time="minutes">--</b><i>m</i></span>
+            <span><b data-time="seconds">--</b><i>s</i></span>
+          </span>
+        </div>
+
+        <a class="button button--small" href="./">Retour au portfolio <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="roulette-intro">
+        <div class="container roulette-intro__inner">
+          <p class="section-kicker">Jeu gratuit · Québec</p>
+          <h1>La Roulette <em>Guest.</em></h1>
+          <p class="roulette-intro__copy">
+            Une envie de séance photo ? Fais tourner la roulette et repars avec un gain à utiliser sur ton projet.
+            Chaque participation est gagnante.
+          </p>
+          <div class="roulette-promises" aria-label="Règles principales">
+            <span>Un seul tirage par adresse courriel</span>
+            <span>Pas de perdant</span>
+            <span>Un gain par personne</span>
+          </div>
+          <p class="roulette-location-note">Tu n’as pas besoin d’habiter Québec. Les offres sont prévues pour les séances des deux prochaines semaines; selon les disponibilités, des dates jusqu’à un mois peuvent être discutées. Les séances promotionnelles doivent avoir lieu à Québec ou dans ses environs.</p>
+        </div>
+      </section>
+
+      <section class="roulette-main" aria-label="Participer à la Roulette Guest">
+        <div class="container">
+          <section class="roulette-live-offers" aria-label="Offres photo à durée limitée">
+            <article class="roulette-live-offer roulette-live-offer--olive">
+              <span>Séance cette semaine</span>
+              <strong>−30 %</strong>
+              <small data-promo-dates="thisWeek">Dates annoncées au chargement…</small>
+              <span class="roulette-live-offer__fine">Réserver avant la séance</span>
+            </article>
+            <article class="roulette-live-offer roulette-live-offer--navy">
+              <span>Séance la semaine prochaine</span>
+              <strong>−15 %</strong>
+              <small data-promo-dates="nextWeek">Dates annoncées au chargement…</small>
+              <span class="roulette-live-offer__fine">Réserver dans les 7 jours</span>
+            </article>
+            <p>Choisis l’offre correspondant à la date de ta séance. Elle se cumule avec le gain roulette; les deux réductions hebdomadaires ne se cumulent pas entre elles.</p>
+          </section>
+
+          <div class="roulette-layout">
+            <section class="roulette-panel roulette-panel--wheel" aria-labelledby="wheel-heading">
+              <div class="roulette-wheel-heading">
+                <p class="section-kicker">À toi de jouer</p>
+                <h2 id="wheel-heading">Quelle sera ta surprise ?</h2>
+              </div>
+
+              <div class="wheel-stage">
+                <span class="wheel-pointer" aria-hidden="true"><span>▼</span></span>
+                <div class="wheel" id="roulette-wheel" role="img" aria-label="Roulette à neuf secteurs illustrés; le pointeur indique le gain tiré">
+                  <span class="wheel-icon" style="--angle: 0deg" aria-hidden="true">🎸</span>
+                  <span class="wheel-icon" style="--angle: 40deg" aria-hidden="true">🎤</span>
+                  <span class="wheel-icon" style="--angle: 80deg" aria-hidden="true">📸</span>
+                  <span class="wheel-icon" style="--angle: 120deg" aria-hidden="true">🎟️</span>
+                  <span class="wheel-icon" style="--angle: 160deg" aria-hidden="true">🥁</span>
+                  <span class="wheel-icon" style="--angle: 200deg" aria-hidden="true">🎶</span>
+                  <span class="wheel-icon" style="--angle: 240deg" aria-hidden="true">🎹</span>
+                  <span class="wheel-icon" style="--angle: 280deg" aria-hidden="true">✨</span>
+                  <span class="wheel-icon" style="--angle: 320deg" aria-hidden="true">🔊</span>
+                  <span class="wheel-hub" aria-hidden="true">SR</span>
+                </div>
+              </div>
+              <div class="wheel-controls">
+                <p class="wheel-caption">Le pointeur s’arrête sur le gain tiré côté serveur.</p>
+                <button class="sound-toggle" id="roulette-sound-toggle" type="button" aria-pressed="true">
+                  <span aria-hidden="true">♫</span> Son activé
+                </button>
+              </div>
+            </section>
+
+            <section class="roulette-panel roulette-panel--form" aria-labelledby="participation-heading">
+              <p class="section-kicker">Participation</p>
+              <h2 id="participation-heading">Quelques infos, puis on tourne.</h2>
+
+              <form class="roulette-form" id="roulette-form">
+                <div class="field-row">
+                  <label>
+                    <span>Prénom</span>
+                    <input type="text" name="firstName" autocomplete="given-name" maxlength="80" required />
+                  </label>
+                  <label>
+                    <span>Nom</span>
+                    <input type="text" name="lastName" autocomplete="family-name" maxlength="80" required />
+                  </label>
+                </div>
+
+                <label>
+                  <span>Adresse courriel</span>
+                  <input
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    inputmode="email"
+                    maxlength="254"
+                    placeholder="toi@exemple.com"
+                    required
+                  />
+                </label>
+
+                <label>
+                  <span>Quel type de séance t’intéresse ?</span>
+                  <select name="sessionType" required>
+                    <option value="">Choisir un type de séance</option>
+                    <optgroup label="Événements">
+                      <option>Concert / spectacle</option>
+                      <option>Autre show ou événement</option>
+                      <option>Événementiel</option>
+                    </optgroup>
+                    <optgroup label="Portraits">
+                      <option>Portrait solo</option>
+                      <option>Portrait de couple</option>
+                      <option>Portrait Nature &amp; Lifestyle</option>
+                      <option>Création de contenu</option>
+                    </optgroup>
+                    <optgroup label="Projets créatifs">
+                      <option>Séance modèle / Urbex cinématique</option>
+                      <option>Portrait créatif</option>
+                    </optgroup>
+                    <option>Autre</option>
+                  </select>
+                </label>
+
+                <label class="eligibility-check">
+                  <input type="checkbox" name="ageConfirmed" required />
+                  <span>
+                    Je confirme avoir 18 ans ou plus et accepter le
+                    <a href="#reglement">règlement du jeu</a>.
+                  </span>
+                </label>
+                <label class="eligibility-check">
+                  <input type="checkbox" name="locationConfirmed" required />
+                  <span>
+                    Je comprends que les séances promotionnelles ont lieu à Québec ou dans ses environs. Je n’ai pas besoin d’y résider; d’autres dates, jusqu’à un mois, peuvent être discutées selon les disponibilités.
+                  </span>
+                </label>
+
+                <p class="privacy-note">
+                  Tes coordonnées servent à gérer ta participation et à t’envoyer le résultat. Elles ne sont pas
+                  utilisées pour des communications promotionnelles. Après le tirage, vérifie aussi tes courriels indésirables (spams) si le message n’apparaît pas dans ta boîte de réception.
+                </p>
+
+                <button class="button roulette-submit" type="submit">
+                  Faire tourner la roulette <span aria-hidden="true">↗</span>
+                </button>
+                <p class="roulette-status" id="roulette-status" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+          </div>
+
+          <section class="possible-prizes" aria-labelledby="prizes-heading">
+            <div class="section-heading">
+              <p class="section-kicker">Chaque tirage est gagnant</p>
+              <h2 id="prizes-heading">Voici ce que tu peux gagner.</h2>
+            </div>
+            <ul class="prize-list">
+              <li class="prize-item" data-prize-color="rose"><span aria-hidden="true">🎸</span><strong>2 heures gratuites</strong></li>
+              <li class="prize-item" data-prize-color="teal"><span aria-hidden="true">🎤</span><strong>1 heure gratuite</strong></li>
+              <li class="prize-item" data-prize-color="terracotta"><span aria-hidden="true">📸</span><strong>60 % de réduction · jusqu’à 2 h</strong></li>
+              <li class="prize-item" data-prize-color="mauve"><span aria-hidden="true">🎟️</span><strong>50 % de réduction · jusqu’à 2 h</strong></li>
+              <li class="prize-item" data-prize-color="ochre"><span aria-hidden="true">🥁</span><strong>40 % de réduction · jusqu’à 2 h</strong></li>
+              <li class="prize-item" data-prize-color="blue"><span aria-hidden="true">🎶</span><strong>30 % de réduction · jusqu’à 2 h</strong></li>
+              <li class="prize-item" data-prize-color="berry"><span aria-hidden="true">🎹</span><strong>20 % de réduction · jusqu’à 3 h</strong></li>
+              <li class="prize-item" data-prize-color="sage"><span aria-hidden="true">✨</span><strong>10 % de réduction · jusqu’à 3 h</strong></li>
+              <li class="prize-item" data-prize-color="copper"><span aria-hidden="true">🔊</span><strong>5 % de réduction · jusqu’à 3 h</strong></li>
+            </ul>
+          </section>
+
+          <section class="roulette-result" id="roulette-result" aria-labelledby="result-heading" hidden>
+            <p class="section-kicker">Ton résultat</p>
+            <h2 id="result-heading">Félicitations !</h2>
+            <p class="roulette-result__prize" id="roulette-result-prize"></p>
+            <p class="roulette-result__code-label">Code unique de ton gain</p>
+            <p class="roulette-result__code" id="roulette-result-code" aria-live="polite"></p>
+            <p id="roulette-result-deadline"></p>
+            <p class="roulette-result__fine-print">
+              Le gain se cumule avec une seule offre hebdomadaire prévue au règlement, mais pas avec un autre gain ou une autre promotion. Toute réservation confirmée est ferme et non annulable.
+              Les détails viennent aussi de t’être envoyés par courriel. Si tu ne le vois pas, vérifie tes spams.
+            </p>
+            <a class="button" id="roulette-book-link" href="./#contact">Réserver ma séance <span aria-hidden="true">↗</span></a>
+            <a class="result-instagram" href="https://www.instagram.com/skyrift.travel" target="_blank" rel="noopener noreferrer">Écrire sur Instagram</a>
+          </section>
+
+          <section class="roulette-rules" id="reglement" aria-labelledby="rules-heading">
+            <p class="section-kicker">À savoir</p>
+            <h2 id="rules-heading">Règlement en bref.</h2>
+            <ul>
+              <li>Jeu gratuit, réservé aux personnes de 18 ans ou plus. Aucun achat n’est requis. Il n’est pas nécessaire de résider à Québec.</li>
+              <li>Une seule participation par adresse courriel, sauf pour l’adresse réservée aux tests internes de SkyRift Travel. Le résultat est tiré aléatoirement et chaque participation gagne.</li>
+              <li>Pour profiter du gain, contacte SkyRift Travel dans les 14 jours suivant le tirage. Toute réservation confirmée est ferme et non annulable.</li>
+              <li>Un seul gain roulette par personne; il se cumule avec une seule des réductions hebdomadaires ci-dessous, mais pas avec d’autres offres ou gains.</li>
+              <li>30 % pour une séance ayant lieu cette semaine, à réserver avant la séance; ou 15 % pour une séance la semaine prochaine, à réserver dans les 7 jours suivant l’ouverture de l’offre. Une seule réduction hebdomadaire s’applique selon la date de la séance; elle se cumule avec le gain de la roulette.</li>
+              <li>Pour les offres des deux prochaines semaines, la séance doit avoir lieu dans la ville de Québec ou ses environs. Il n’est pas nécessaire d’y résider; contacte SkyRift Travel pour confirmer le lieu et les disponibilités.</li>
+              <li>Des séances à d’autres dates, jusqu’à un mois, peuvent être discutées selon les disponibilités; les réductions hebdomadaires restent limitées aux périodes indiquées ci-dessus.</li>
+              <li>Les participations ferment à l’échéance affichée en haut de page. Les participations reçues après cette échéance ne sont pas admissibles.</li>
+            </ul>
+            <p class="rules-contact">
+              Questions : <a href="mailto:skyriftprod@gmail.com">skyriftprod@gmail.com</a> ·
+              <a href="https://www.instagram.com/skyrift.travel" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> SkyRift Travel</p>
+        <div class="footer-links">
+          <a href="./">Portfolio</a>
+          <a href="https://www.instagram.com/skyrift.travel" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.tiktok.com/@skyrift.urbex" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </div>
+      </div>
+    </footer>
+    <canvas class="confetti-canvas" id="roulette-confetti" aria-hidden="true"></canvas>
+    <script src="api-bridge.js"></script>
+    <script src="campaign.js"></script>
+    <script src="roulette.js"></script>
+  </body>
+</html>

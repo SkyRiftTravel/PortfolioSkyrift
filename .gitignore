@@ -1,0 +1,7 @@
+/.skyrift-private/
+/Porto/.env
+/Porto/node_modules/
+/Porto/apps-script-deploy/.clasp.json
+/Porto/apps-script-deploy/Bootstrap.js
+/Photo portfolio/
+/Capture/

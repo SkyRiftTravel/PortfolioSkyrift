@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2e8">
+  <meta name="description" content="SkyRift Travel — photographie de concerts, portraits et séances urbex à Québec et Lévis.">
+  <title><?= page === 'roulette' ? 'Roulette Guest | SkyRift Travel' : 'SkyRift Travel | Photographe Québec' ?></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style><?!= include('Styles'); ?></style>
+</head>
+<body class="<?= page === 'roulette' ? 'roulette-page' : '' ?>">
+<? if (page === 'roulette') { ?>
+  <?!= include('Roulette').replace(/__APP_URL__/g, appUrl); ?>
+<? } else { ?>
+  <?!= include('Home').replace(/__APP_URL__/g, appUrl); ?>
+<? } ?>
+  <script><?!= include('ApiBridge'); ?></script>
+  <script><?!= include('Campaign'); ?></script>
+<? if (page === 'roulette') { ?>
+  <script><?!= include('RouletteClient'); ?></script>
+<? } else { ?>
+  <script><?!= include('PortfolioClient'); ?></script>
+<? } ?>
+</body>
+</html>
