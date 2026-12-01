@@ -48,7 +48,7 @@ const replaceSiteLinks = (html) => html
   });
 
 const stripLocalScripts = (html) => html.replace(
-  /^\s*<script\s+src="(?:api-bridge|campaign|script|roulette)\.js"><\/script>\s*$/gim,
+  /^\s*<script\s+src="(?:api-bridge|campaign|script|roulette)\.js(?:\?v=[^"]*)?"><\/script>\s*$/gim,
   ''
 );
 
