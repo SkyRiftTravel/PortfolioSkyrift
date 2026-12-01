@@ -33,7 +33,7 @@ for (const [name, id] of Object.entries(photoIds)) {
 const replaceSiteLinks = (html) => html
   .replace(/href="(?:\/)?roulette\.html"/g, 'href="__APP_URL__?page=roulette" target="_top"')
   .replace(/href="\.?\/(#contact)?"/g, (_match, fragment = '') => `href="__APP_URL__${fragment}" target="_top"`)
-  .replace(/(src|data-full)="images\/portfolio\/(thumbs\/)?([^"\/]+)"/g, (_match, attribute, thumbs, encodedName) => {
+  .replace(/(src|data-full)="images\/portfolio\/(thumbs\/)?([^"\/?]+)(?:\?v=\w+)?"/g, (_match, attribute, thumbs, encodedName) => {
     let name;
     try {
       name = decodeURIComponent(encodedName);
