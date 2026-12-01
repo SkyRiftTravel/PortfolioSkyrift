@@ -32,10 +32,9 @@ lorsque les deux courriels sont livrés; une empreinte cryptographique demeure
 pour empêcher un second tirage.
 
 Les gains doivent être réclamés dans les 14 jours suivant le tirage. Toute
-réservation confirmée est ferme et non annulable. La réduction hebdomadaire de
-30 % s’applique aux séances prévues la première semaine de la campagne; celle
-de 15 % aux séances de la semaine suivante. Une seule réduction hebdomadaire
-s’applique à une séance; elle peut se cumuler avec le gain Roulette Guest.
-Les offres sont calculées à partir des dates persistées de la campagne. Le
+réservation confirmée est ferme et non annulable. La promo de Noël (−25 % sur un shooting spécial Noël d’au moins 1 h) s’applique
+aux séances ayant lieu jusqu’au 25 décembre 2026 inclus; elle peut se cumuler avec
+le gain Roulette Guest (formules à partir de 1 h, hors 30 minutes).
+Le
 compte à rebours commun aux pages du site utilise l’échéance persistée côté
 serveur.

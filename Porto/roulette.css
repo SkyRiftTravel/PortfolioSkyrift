@@ -63,9 +63,9 @@
 
 .roulette-live-offers {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
-  max-width: 56rem;
+  max-width: 36rem;
   margin: 0 auto clamp(2.5rem, 5vw, 4rem);
 }
 
@@ -81,6 +81,22 @@
 .roulette-live-offer--olive {
   background: linear-gradient(135deg, #84916a, #596a43);
   color: var(--white);
+}
+
+.roulette-live-offer--christmas {
+  border-color: rgba(231, 196, 120, 0.7);
+  background:
+    radial-gradient(circle at 90% 20%, rgba(255, 255, 255, 0.25) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 72%, rgba(255, 255, 255, 0.2) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 60% 30%, rgba(255, 255, 255, 0.16) 0 1.5px, transparent 2.5px),
+    linear-gradient(135deg, #a3262a 0%, #6e1519 55%, #1f4a33 100%);
+  color: #fffdf7;
+  text-align: center;
+  box-shadow: 0 0 0 4px rgba(231, 196, 120, 0.2), 0 14px 34px rgba(110, 21, 25, 0.25);
+}
+
+.roulette-live-offer--christmas > span:first-child {
+  color: #f3d891;
 }
 
 .roulette-live-offer--navy {

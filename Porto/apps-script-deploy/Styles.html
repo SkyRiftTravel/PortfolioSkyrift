@@ -549,7 +549,7 @@ p {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
   gap: 1rem;
 }
@@ -1457,15 +1457,56 @@ p {
 }
 
 .price-card:nth-child(2) {
+  border-color: #c7ae86;
+  background: linear-gradient(145deg, #efe2c8 0%, #d9c09a 100%);
+}
+
+.price-card:nth-child(2) h3,
+.price-card:nth-child(2) .card-detail {
+  color: #3d2c1c;
+}
+
+.price-card:nth-child(2) .price {
+  color: #7a4f2a;
+}
+
+.price-card:nth-child(2) .card-copy {
+  color: #5a4632;
+}
+
+.price-card:nth-child(3) {
   border-color: #637148;
   background: linear-gradient(145deg, #829065 0%, #596a43 100%);
 }
 
-.price-card:nth-child(2) h3,
-.price-card:nth-child(2) .card-detail,
-.price-card:nth-child(2) .card-copy,
-.price-card:nth-child(2) .price {
+.price-card:nth-child(3) h3,
+.price-card:nth-child(3) .card-detail,
+.price-card:nth-child(3) .card-copy,
+.price-card:nth-child(3) .price {
   color: var(--white);
+}
+
+.pricing-promo-note {
+  margin-top: 1.6rem;
+  padding: 0.9rem 1.2rem;
+  border: 1px dashed rgba(29, 48, 72, 0.3);
+  border-radius: 0.8rem;
+  background: rgba(255, 253, 247, 0.7);
+  color: var(--ink);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.pricing-promo-note a {
+  color: #a3262a;
+  font-weight: 700;
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem 1rem;
+  }
 }
 
 .price-card:hover {
@@ -1830,6 +1871,33 @@ html.scroll-reveals-enabled .reveal:not(.is-visible) {
   line-height: 1.05;
 }
 
+.roulette-banner__offers article.promo-christmas {
+  position: relative;
+  min-width: 16rem;
+  padding: 1rem 1.3rem 1rem 1.2rem;
+  overflow: hidden;
+  border: 1px solid rgba(231, 196, 120, 0.7);
+  background:
+    radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.22) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 70%, rgba(255, 255, 255, 0.18) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 95% 60%, rgba(255, 255, 255, 0.2) 0 1.5px, transparent 2.5px),
+    linear-gradient(135deg, #a3262a 0%, #6e1519 55%, #1f4a33 100%);
+  box-shadow: 0 0 0 3px rgba(231, 196, 120, 0.18), 0 14px 30px rgba(0, 0, 0, 0.25);
+}
+
+.roulette-banner__offers article.promo-christmas > span {
+  color: #f3d891;
+}
+
+.roulette-banner__offers article.promo-christmas strong {
+  color: #fffdf7;
+  font-size: 2.4rem;
+}
+
+.roulette-banner__offers article.promo-christmas small {
+  color: rgba(255, 253, 247, 0.9);
+}
+
 .roulette-banner__offers small,
 .roulette-banner .roulette-banner__note {
   color: rgba(245, 242, 232, 0.74);
@@ -2063,9 +2131,9 @@ html.scroll-reveals-enabled .reveal:not(.is-visible) {
 
 .roulette-live-offers {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
-  max-width: 56rem;
+  max-width: 36rem;
   margin: 0 auto clamp(2.5rem, 5vw, 4rem);
 }
 
@@ -2081,6 +2149,22 @@ html.scroll-reveals-enabled .reveal:not(.is-visible) {
 .roulette-live-offer--olive {
   background: linear-gradient(135deg, #84916a, #596a43);
   color: var(--white);
+}
+
+.roulette-live-offer--christmas {
+  border-color: rgba(231, 196, 120, 0.7);
+  background:
+    radial-gradient(circle at 90% 20%, rgba(255, 255, 255, 0.25) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 72%, rgba(255, 255, 255, 0.2) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 60% 30%, rgba(255, 255, 255, 0.16) 0 1.5px, transparent 2.5px),
+    linear-gradient(135deg, #a3262a 0%, #6e1519 55%, #1f4a33 100%);
+  color: #fffdf7;
+  text-align: center;
+  box-shadow: 0 0 0 4px rgba(231, 196, 120, 0.2), 0 14px 34px rgba(110, 21, 25, 0.25);
+}
+
+.roulette-live-offer--christmas > span:first-child {
+  color: #f3d891;
 }
 
 .roulette-live-offer--navy {

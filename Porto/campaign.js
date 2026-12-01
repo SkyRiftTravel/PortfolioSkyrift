@@ -42,12 +42,12 @@ if (countdown) {
         throw new Error(`Le compte à rebours a répondu avec le statut ${response.status}.`);
       }
       const status = await response.json();
-      if (!status.promotions?.thisWeek || !status.promotions?.nextWeek || !status.bookingDeadline) {
+      if (!status.promotions?.christmas) {
         throw new Error('Les dates des offres promotionnelles sont manquantes.');
       }
       return status;
     })
-    .then(({ deadline, serverTime, promotions, bookingDeadline }) => {
+    .then(({ deadline, serverTime, promotions }) => {
       const deadlineTime = Date.parse(deadline);
       const serverTimeValue = Date.parse(serverTime);
       if (!Number.isFinite(deadlineTime) || !Number.isFinite(serverTimeValue)) {
@@ -56,18 +56,8 @@ if (countdown) {
 
       const serverOffset = serverTimeValue - Date.now();
       campaignStatus.textContent = 'Fin des participations';
-      document.querySelectorAll('[data-promo-dates="thisWeek"]').forEach((element) => {
-        element.textContent = `${formatCampaignDate(promotions.thisWeek.sessionStart)} au ${formatCampaignDate(promotions.thisWeek.sessionEnd)}`;
-      });
-      document.querySelectorAll('[data-promo-dates="nextWeek"]').forEach((element) => {
-        element.textContent = `${formatCampaignDate(promotions.nextWeek.sessionStart)} au ${formatCampaignDate(promotions.nextWeek.sessionEnd)}`;
-      });
-      document.querySelectorAll('[data-promo-booking-deadline]').forEach((element) => {
-        element.textContent = `Réserver avant le ${new Date(bookingDeadline).toLocaleDateString('fr-CA', {
-          day: 'numeric',
-          month: 'long',
-          timeZone: 'America/Toronto'
-        })}`;
+      document.querySelectorAll('[data-promo-dates="christmas"]').forEach((element) => {
+        element.textContent = `Shooting spécial Noël · min. 1 h · jusqu’au ${formatCampaignDate(promotions.christmas.sessionEnd)} inclus`;
       });
       const update = () => renderCountdown(deadlineTime - (Date.now() + serverOffset));
       update();

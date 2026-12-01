@@ -1,6 +1,16 @@
 const CAMPAIGN_DURATION_MS = 10 * 24 * 60 * 60 * 1000;
 const CLAIM_DURATION_MS = 14 * 24 * 60 * 60 * 1000;
-const PROMOTION_BOOKING_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
+// Relance de la Roulette Guest : +15 jours à partir du 1er décembre 2026.
+const CAMPAIGN_DEADLINE_OVERRIDE = '2026-12-16T05:00:00.000Z';
+// Promo de Noël : −25 % sur les shootings spéciaux Noël (minimum 1 h), jusqu’au 25 décembre 2026 inclus.
+const CHRISTMAS_PROMO = { percent: 25, minimumHours: 1, sessionEnd: '2026-12-25', bookingDeadline: '2026-12-26T04:59:59.000Z' };
+
+function getCampaignDeadline_() {
+  const stored = PropertiesService.getScriptProperties().getProperty(DEADLINE_PROPERTY);
+  const storedTime = Date.parse(stored);
+  const overrideTime = Date.parse(CAMPAIGN_DEADLINE_OVERRIDE);
+  return Number.isFinite(storedTime) && storedTime > overrideTime ? stored : CAMPAIGN_DEADLINE_OVERRIDE;
+}
 const OWNER_EMAIL = 'skyriftprod@gmail.com';
 const TEST_EMAIL = 'lucas.soyer06@gmail.com';
 const STORE_PROPERTY = 'ROULETTE_SPREADSHEET_ID';
@@ -115,34 +125,10 @@ function bootstrapPrivateCampaign(seed) {
 function getRouletteStatus() {
   try {
     ensureCampaignInitialized_();
-    const properties = PropertiesService.getScriptProperties();
-    const deadline = properties.getProperty(DEADLINE_PROPERTY);
+    const deadline = getCampaignDeadline_();
     const deadlineTime = Date.parse(deadline);
-    if (!Number.isFinite(deadlineTime)) {
-      throw new Error('La date de fin de la campagne est invalide.');
-    }
-
-    const campaignStartTime = deadlineTime - CAMPAIGN_DURATION_MS;
-    const campaignStartDate = Utilities.formatDate(
-      new Date(campaignStartTime),
-      'America/Toronto',
-      'yyyy-MM-dd'
-    );
-    const bookingDeadline = new Date(campaignStartTime + PROMOTION_BOOKING_DURATION_MS).toISOString();
-    const promotions = {
-      thisWeek: {
-        percent: 30,
-        sessionStart: campaignStartDate,
-        sessionEnd: addCalendarDays_(campaignStartDate, 6),
-        bookingDeadline: bookingDeadline
-      },
-      nextWeek: {
-        percent: 15,
-        sessionStart: addCalendarDays_(campaignStartDate, 7),
-        sessionEnd: addCalendarDays_(campaignStartDate, 13),
-        bookingDeadline: bookingDeadline
-      }
-    };
+    const bookingDeadline = CHRISTMAS_PROMO.bookingDeadline;
+    const promotions = { christmas: CHRISTMAS_PROMO };
 
     return {
       status: 200,
@@ -223,7 +209,7 @@ function participateInRoulette(payload) {
       };
     }
 
-    const deadline = PropertiesService.getScriptProperties().getProperty(DEADLINE_PROPERTY);
+    const deadline = getCampaignDeadline_();
     if (isNewEntry && Date.now() >= Date.parse(deadline)) {
       return apiError_(410, 'La période de participation est terminée.');
     }
@@ -632,7 +618,7 @@ function ownerEmailText_(firstName, lastName, email, sessionType, prize, entry) 
     'Gain : ' + prize.label,
     'Code unique : ' + entry.code,
     'À réclamer avant le : ' + formatDeadline_(entry.claimDeadline),
-    'Vérifie les détails des réductions hebdomadaires dans la page de résultat.'
+    'Promo de Noël cumulable : −25 % sur un shooting spécial Noël (min. 1 h) jusqu’au 25 décembre 2026 inclus.'
   ].join('\n');
 }
 
@@ -660,10 +646,8 @@ function participantEmailText_(firstName, sessionType, prize, entry, status) {
     'Votre code unique : ' + entry.code + '.',
     'Type de séance choisi : ' + sessionType + '.',
     'Pour profiter de votre gain, contacte-moi avant le ' + formatDeadline_(entry.claimDeadline) + '.',
-    'Une séance cette semaine (' + formatDate_(promotions.thisWeek.sessionStart) + ' au ' +
-      formatDate_(promotions.thisWeek.sessionEnd) + ') donne 30 % de réduction; la semaine prochaine (' +
-      formatDate_(promotions.nextWeek.sessionStart) + ' au ' + formatDate_(promotions.nextWeek.sessionEnd) +
-      '), 15 %. Une seule réduction hebdomadaire s’applique et elle se cumule avec le gain roulette.',
+    'Cadeau en plus, cumulable avec ton gain : −25 % sur un shooting spécial Noël (minimum 1 h), jusqu’au ' +
+      formatDate_(promotions.christmas.sessionEnd) + ' 2026 inclus. Valable sur les formules à partir de 1 h (hors 30 minutes).',
     'Les séances promotionnelles ont lieu à Québec ou dans ses environs; tu n’as pas besoin d’y résider.',
     'Si le message ne se trouve pas dans ta boîte de réception, vérifie tes courriels indésirables (spams).',
     '',
@@ -690,12 +674,10 @@ function participantEmailHtml_(firstName, sessionType, prize, entry, status) {
     'Pour profiter de ton gain, contacte-moi avant le <strong>' +
     escapeHtml_(formatDeadline_(entry.claimDeadline)) + '</strong>.</p>' +
     '<div style="padding:18px;border-left:4px solid #69784a;background:#f5f2e8">' +
-    '<p><strong>Et une réduction spéciale s’ajoute à ton gain :</strong></p>' +
-    '<p>−30 % pour une séance du ' + escapeHtml_(formatDate_(promotions.thisWeek.sessionStart)) +
-    ' au ' + escapeHtml_(formatDate_(promotions.thisWeek.sessionEnd)) + '.</p>' +
-    '<p>−15 % pour une séance du ' + escapeHtml_(formatDate_(promotions.nextWeek.sessionStart)) +
-    ' au ' + escapeHtml_(formatDate_(promotions.nextWeek.sessionEnd)) + '.</p>' +
-    '<p>Une seule réduction hebdomadaire s’applique selon la date de la séance. Les séances promotionnelles se déroulent à Québec et dans ses environs; tu n’as pas besoin d’y résider.</p></div>' +
+    '<p><strong>🎄 Et la magie de Noël s’ajoute à ton gain :</strong></p>' +
+    '<p><strong style="color:#a3262a">−25 %</strong> sur un shooting spécial Noël (minimum 1 h), jusqu’au ' +
+    escapeHtml_(formatDate_(promotions.christmas.sessionEnd)) + ' 2026 inclus.</p>' +
+    '<p>Valable sur les formules à partir de 1 h (hors 30 minutes). Les séances promotionnelles se déroulent à Québec et dans ses environs; tu n’as pas besoin d’y résider.</p></div>' +
     '<p>Si ce courriel n’apparaît pas dans ta boîte de réception, vérifie tes courriels indésirables (spams).</p>' +
     '<p>Au plaisir de créer de belles images avec vous,<br><strong>SkyRift Travel</strong></p>'
   );

@@ -105,19 +105,13 @@ const addCalendarDays = (dateString, days) => {
   const [year, month, day] = dateString.split('-').map(Number);
   return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
 };
-const campaignStartDate = localDateString(campaignStartTime);
-const promoBookingDeadline = new Date(campaignStartTime + 7 * 24 * 60 * 60 * 1000).toISOString();
+// Promotion de Noël : −25 % sur les shootings spéciaux Noël (minimum 1 h), jusqu’au 25 décembre 2026 inclus.
+const promoBookingDeadline = '2026-12-26T04:59:59.000Z';
 const promotions = {
-  thisWeek: {
-    percent: 30,
-    sessionStart: campaignStartDate,
-    sessionEnd: addCalendarDays(campaignStartDate, 6),
-    bookingDeadline: promoBookingDeadline
-  },
-  nextWeek: {
-    percent: 15,
-    sessionStart: addCalendarDays(campaignStartDate, 7),
-    sessionEnd: addCalendarDays(campaignStartDate, 13),
+  christmas: {
+    percent: 25,
+    minimumHours: 1,
+    sessionEnd: '2026-12-25',
     bookingDeadline: promoBookingDeadline
   }
 };
@@ -279,12 +273,7 @@ const rouletteEmails = ({ entry, prize, deadline, smtpUser, destination }) => {
       month: 'long',
       timeZone: 'America/Toronto'
     });
-  const safeThisWeekRange = escapeHtml(
-    `${formatDate(promotions.thisWeek.sessionStart)} au ${formatDate(promotions.thisWeek.sessionEnd)}`
-  );
-  const safeNextWeekRange = escapeHtml(
-    `${formatDate(promotions.nextWeek.sessionStart)} au ${formatDate(promotions.nextWeek.sessionEnd)}`
-  );
+  const safeChristmasEnd = escapeHtml(formatDate(promotions.christmas.sessionEnd));
   const frame = (content) => `
     <div style="margin:0;padding:36px 14px;background:#f5f2e8;font-family:Arial,sans-serif;color:#1d3048">
       <div style="max-width:600px;margin:0 auto;padding:36px;background:#fffdf7;border:1px solid #d9ddca;border-radius:18px">
@@ -313,10 +302,9 @@ const rouletteEmails = ({ entry, prize, deadline, smtpUser, destination }) => {
         `Résultat : ${prize.label}`,
         `Code unique du gain : ${entry.code}`,
         `Date limite pour réclamer le gain : ${new Date(deadline).toLocaleString('fr-CA', { timeZone: 'America/Toronto' })}`,
-        `Offre séance cette semaine (${safeThisWeekRange}) : -30 %, réservation avant la séance.`,
-        `Offre séance la semaine prochaine (${safeNextWeekRange}) : -15 %, réservation dans les 7 jours.`,
-        'Une seule de ces deux réductions hebdomadaires s’applique à la séance choisie; elle peut se cumuler avec le gain Roulette Guest.',
-        'Pour les séances promotionnelles des 14 prochains jours, le lieu doit être à Québec ou dans ses environs; aucune résidence à Québec n’est exigée.'
+        `Promo de Noël : -25 % sur un shooting spécial Noël (minimum 1 h), jusqu’au ${safeChristmasEnd} 2026 inclus.`,
+        'La promo de Noël peut se cumuler avec le gain Roulette Guest (formules à partir de 1 h, hors formule 30 minutes).',
+        'Le lieu des séances promotionnelles doit être à Québec ou dans ses environs; aucune résidence à Québec n’est exigée.'
       ].join('\n'),
       html: frame(`
         <h1 style="margin:0 0 20px;font-family:Georgia,serif;font-size:34px;font-weight:normal">Nouvelle participation</h1>
@@ -343,9 +331,9 @@ const rouletteEmails = ({ entry, prize, deadline, smtpUser, destination }) => {
         `Votre code unique de gain : ${entry.code}.`,
         `Type de séance choisi : ${entry.sessionType}.`,
         `Pour profiter de votre gain, contacte-moi avant le ${safeDeadline}. Toute réservation confirmée est ferme et non annulable.`,
-        `Réduction supplémentaire, cumulable avec ton gain roulette : 30 % pour une séance du ${safeThisWeekRange}, à réserver avant la séance; ou 15 % pour une séance du ${safeNextWeekRange}, à réserver dans les 7 jours. Une seule de ces deux réductions hebdomadaires s’applique selon la date de la séance.`,
+        `Cadeau en plus, cumulable avec ton gain roulette : -25 % sur un shooting spécial Noël (minimum 1 h), jusqu’au ${safeChristmasEnd} 2026 inclus.`,
         'Pour ces séances promotionnelles, le lieu doit être à Québec ou dans ses environs; tu n’as pas besoin d’y résider.',
-        'Le gain roulette n’est pas cumulable avec d’autres gains ou offres que ces deux réductions hebdomadaires.',
+        'Le gain roulette n’est pas cumulable avec d’autres gains ou offres que la promo de Noël. Promos valables sur les formules à partir de 1 h (hors 30 minutes).',
         'Si vous ne trouvez pas ce message dans votre boîte de réception, pensez à vérifier vos courriels indésirables (spams).',
         '',
         'Au plaisir de créer de belles images avec vous !',
@@ -370,12 +358,11 @@ const rouletteEmails = ({ entry, prize, deadline, smtpUser, destination }) => {
           Toute réservation confirmée est ferme et non annulable.
         </p>
         <div style="margin:0 0 20px;padding:18px;border-left:4px solid #69784a;background:#f5f2e8">
-          <p style="margin:0 0 8px;color:#1d3048;font-size:14px;font-weight:bold">Et une réduction spéciale s’ajoute à ton gain Roulette Guest :</p>
-          <p style="margin:0 0 7px;color:#536171;font-size:13px;line-height:1.6"><strong style="color:#1d3048">−30 %</strong> pour une séance du ${safeThisWeekRange}, à réserver avant la séance.</p>
-          <p style="margin:0 0 7px;color:#536171;font-size:13px;line-height:1.6"><strong style="color:#1d3048">−15 %</strong> pour une séance du ${safeNextWeekRange}, à réserver dans les 7 jours.</p>
-          <p style="margin:8px 0 0;color:#536171;font-size:12px;line-height:1.6">Une seule réduction hebdomadaire s’applique selon la date de la séance. Pour ces séances promotionnelles, le lieu doit être à Québec ou dans ses environs; tu n’as pas besoin d’y résider.</p>
+          <p style="margin:0 0 8px;color:#1d3048;font-size:14px;font-weight:bold">🎄 Et la magie de Noël s’ajoute à ton gain Roulette Guest :</p>
+          <p style="margin:0 0 7px;color:#536171;font-size:13px;line-height:1.6"><strong style="color:#a3262a">−25 %</strong> sur un shooting spécial Noël (minimum 1 h), jusqu’au ${safeChristmasEnd} 2026 inclus.</p>
+          <p style="margin:8px 0 0;color:#536171;font-size:12px;line-height:1.6">Valable sur les formules à partir de 1 h (hors 30 minutes). Pour ces séances promotionnelles, le lieu doit être à Québec ou dans ses environs; tu n’as pas besoin d’y résider.</p>
         </div>
-        <p style="margin:0 0 16px;color:#536171;font-size:13px;line-height:1.6">Le gain Roulette Guest ne se cumule pas avec d’autres offres que ces deux réductions hebdomadaires. Toute réservation confirmée est ferme et non annulable.</p>
+        <p style="margin:0 0 16px;color:#536171;font-size:13px;line-height:1.6">Le gain Roulette Guest ne se cumule pas avec d’autres offres que la promo de Noël. Toute réservation confirmée est ferme et non annulable.</p>
         <p style="margin:0 0 16px;color:#536171;font-size:13px;line-height:1.6">Si ce courriel n’apparaît pas dans votre boîte de réception, pensez à vérifier le dossier des courriels indésirables (spams).</p>
         <p style="margin:24px 0 0">
           <a href="mailto:skyriftprod@gmail.com?subject=R%C3%A9servation%20Roulette%20Guest" style="display:inline-block;padding:13px 20px;border-radius:999px;background:#1d3048;color:#fffdf7;font-size:14px;font-weight:bold;text-decoration:none">Réserver ma séance</a>
