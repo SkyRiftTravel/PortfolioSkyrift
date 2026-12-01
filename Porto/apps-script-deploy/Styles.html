@@ -2066,6 +2066,21 @@ html.scroll-reveals-enabled .reveal:not(.is-visible) {
   }
 }
 
+/* 4 formules : titre et prix empilés pour rester dans le cadre */
+.pricing-grid .card-top {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.pricing-grid .card-top h3 {
+  white-space: nowrap;
+}
+
+.pricing-grid .price {
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+}
+
 .roulette-page {
   min-height: 100vh;
   background: var(--paper);
