@@ -42,9 +42,6 @@ if (countdown) {
         throw new Error(`Le compte à rebours a répondu avec le statut ${response.status}.`);
       }
       const status = await response.json();
-      if (!status.promotions?.christmas) {
-        throw new Error('Les dates des offres promotionnelles sont manquantes.');
-      }
       return status;
     })
     .then(({ deadline, serverTime, promotions }) => {
@@ -56,7 +53,7 @@ if (countdown) {
 
       const serverOffset = serverTimeValue - Date.now();
       campaignStatus.textContent = 'Fin des participations';
-      document.querySelectorAll('[data-promo-dates="christmas"]').forEach((element) => {
+      if (promotions?.christmas) document.querySelectorAll('[data-promo-dates="christmas"]').forEach((element) => {
         element.textContent = `Shooting spécial Noël · min. 1 h · jusqu’au ${formatCampaignDate(promotions.christmas.sessionEnd)} inclus`;
       });
       const update = () => renderCountdown(deadlineTime - (Date.now() + serverOffset));

@@ -2091,3 +2091,9 @@ html.scroll-reveals-enabled .reveal:not(.is-visible) {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+.pricing-promo-note {
+  position: relative;
+  z-index: 1;
+  margin-top: 2.6rem;
+}
