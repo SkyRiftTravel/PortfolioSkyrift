@@ -146,3 +146,28 @@ if (bookingForm) {
     }
   });
 }
+
+// Protection des photos : bloque clic droit, glisser, appui long et raccourcis de capture/sauvegarde,
+// et masque les images quand la page perd le focus (outil de capture, changement d'appli) ou à l'impression.
+(() => {
+  const isPhoto = (target) => target instanceof Element && target.closest('img, .gallery-item, .lightbox, .image-frame, .hero-art');
+  document.addEventListener('contextmenu', (event) => { if (isPhoto(event.target)) event.preventDefault(); });
+  document.addEventListener('dragstart', (event) => { if (isPhoto(event.target)) event.preventDefault(); });
+
+  const shield = () => document.documentElement.classList.add('photo-shield');
+  const unshield = () => document.documentElement.classList.remove('photo-shield');
+  document.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase();
+    if (key === 'printscreen' || ((event.ctrlKey || event.metaKey) && ['s', 'p'].includes(key)) ||
+        (event.metaKey && event.shiftKey && ['3', '4', '5', 's'].includes(key))) {
+      event.preventDefault();
+      shield();
+      if (navigator.clipboard && key === 'printscreen') navigator.clipboard.writeText('© SkyRift Travel').catch(() => {});
+      window.setTimeout(unshield, 1500);
+    }
+  });
+  document.addEventListener('keyup', (event) => { if (event.key === 'PrintScreen') navigator.clipboard?.writeText('© SkyRift Travel').catch(() => {}); });
+  window.addEventListener('blur', shield);
+  window.addEventListener('focus', unshield);
+  document.addEventListener('visibilitychange', () => (document.hidden ? shield() : unshield()));
+})();

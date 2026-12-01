@@ -2097,3 +2097,37 @@ html.scroll-reveals-enabled .reveal:not(.is-visible) {
   z-index: 1;
   margin-top: 2.6rem;
 }
+
+/* Protection des photos */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.gallery-item,
+.image-frame,
+.hero-art,
+.lightbox-content {
+  position: relative;
+}
+
+.gallery-item::after,
+.image-frame::after,
+.lightbox-content::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  content: "";
+}
+
+html.photo-shield img {
+  filter: blur(28px) brightness(0.6);
+  transition: none;
+}
+
+@media print {
+  img { visibility: hidden !important; }
+  body::before { display: block; padding: 2rem; content: "© SkyRift Travel — photos protégées"; }
+}
