@@ -2131,3 +2131,39 @@ html.photo-shield img {
   img { visibility: hidden !important; }
   body::before { display: block; padding: 2rem; content: "© SkyRift Travel — photos protégées"; }
 }
+
+/* Prix promo de Noël dans les cadres tarifs */
+.price-xmas {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.55rem;
+  margin: -0.4rem 0 1.1rem;
+  padding: 0.38rem 0.75rem 0.38rem 0.45rem;
+  border: 1px solid rgba(231, 196, 120, 0.85);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a3262a 0%, #7a1a1e 60%, #1f4a33 100%);
+  box-shadow: 0 6px 16px rgba(110, 21, 25, 0.22);
+  color: #fffdf7;
+  line-height: 1;
+}
+
+.price-xmas__tag {
+  padding: 0.28rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.14);
+  color: #f3d891;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.price-xmas__value {
+  color: #fffdf7;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
